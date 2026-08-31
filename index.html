@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Norfolk Weekend — Wells & Holkham</title>
+<style>
+:root{--bg:#f5f3ed;--card:#fff;--text:#17201d;--muted:#68736f;--line:#e4e7e3;--accent:#0f766e;--soft:#e2f3ef;--sand:#ead8b8;--danger:#9b3d31;--shadow:0 10px 30px rgba(24,34,30,.08);--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{max-width:900px;margin:auto;padding:0 18px 60px}
+.hero{margin:0 -18px 20px;min-height:430px;display:flex;align-items:flex-end;position:relative;overflow:hidden;color:#fff;background:#193b36}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.78))}.hero-copy{position:relative;z-index:2;padding:30px 22px;max-width:760px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800;opacity:.85}.hero h1{font-size:clamp(38px,8vw,62px);line-height:.96;letter-spacing:-.05em;margin:7px 0 13px}.hero p{max-width:650px;margin:0;font-size:16px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.chip{background:#ffffff22;border:1px solid #ffffff38;padding:7px 10px;border-radius:999px;font-size:12px}
+.nav{position:sticky;top:0;z-index:30;margin:0 -18px 18px;padding:10px 18px;background:#f5f3edee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav-inner{max-width:900px;margin:auto;display:flex;gap:7px;overflow:auto}.nav button,.mode button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:800;white-space:nowrap}.nav button.active,.mode button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.section{margin:26px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.section-head h2{font-size:25px;line-height:1.1;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}.card h3{margin:0 0 5px;font-size:17px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.stat b{display:block;font-size:13px}.stat span{font-size:12px;color:var(--muted)}
+.mode{display:none}.mode.active{display:block}.switch{display:flex;gap:8px;margin:0 0 14px}
+.note{background:#fff8e8;border:1px solid #ead9ae;border-radius:15px;padding:14px 15px;font-size:13px;margin:12px 0}.note strong{display:block;margin-bottom:3px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin:16px 0}.day-head{padding:18px;background:linear-gradient(135deg,var(--soft),#fff);border-bottom:1px solid var(--line)}.day-head h3{margin:0;font-size:21px}.day-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.timeline{padding:3px 18px 10px}.item{display:grid;grid-template-columns:80px 1fr;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.time{font-size:12px;font-weight:900;color:var(--accent)}.title{font-weight:850;font-size:15px}.desc{font-size:13px;color:var(--muted);margin-top:3px}.tag{display:inline-block;margin-top:7px;padding:3px 7px;background:#eef1ef;border-radius:6px;font-size:10px;font-weight:900;color:#56615c}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.place{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}.place img{width:100%;height:180px;object-fit:cover;display:block}.place-body{padding:15px}.place h3{margin:0 0 4px}.place p{margin:0;color:var(--muted);font-size:13px}.place a{display:inline-block;margin-top:9px;color:var(--accent);font-weight:800;font-size:12px;text-decoration:none}
+.weather{display:grid;grid-template-columns:1.1fr 1fr;gap:13px}.weather-main{background:linear-gradient(135deg,#e2f3ef,#fff);border:1px solid var(--line);border-radius:18px;padding:18px}.weather-temp{font-size:44px;font-weight:900;letter-spacing:-.04em}.weather-small{color:var(--muted);font-size:12px}.forecast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.forecast div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.forecast b{display:block;font-size:12px}.forecast span{font-size:11px;color:var(--muted)}
+.restaurants{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.restaurant{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}.restaurant b{font-size:14px}.restaurant p{font-size:12px;color:var(--muted);margin:4px 0 8px}.restaurant a{font-size:12px;color:var(--accent);font-weight:800;text-decoration:none}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px;font-size:13px}.check input{width:18px;height:18px;accent-color:var(--accent)}
+.sharebar{display:flex;gap:8px;flex-wrap:wrap}.sharebar button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;font-weight:800}.sharebar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.countdown{font-size:25px;font-weight:900}.date-input{border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.cards,.photos,.weather,.restaurants,.checklist{grid-template-columns:1fr}.forecast{grid-template-columns:repeat(3,1fr)}.hero{min-height:390px}.item{grid-template-columns:65px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<img src="https://mr3.homeflow-assets.co.uk/files/site_asset/image/5563/8788/768x_/Wells.jpg" alt="Wells-next-the-Sea harbour">
+<div class="hero-copy"><div class="eyebrow">North Norfolk • 2 days / 1 night • 4 people</div><h1>Wells + Holkham</h1><p>Beach, dunes, wildlife, coastal walks and good food — with a train plan and a car plan.</p><div class="chips"><span class="chip">🌊 Seaside</span><span class="chip">🌾 Nature</span><span class="chip">🥾 Walking</span><span class="chip">🍴 Food</span></div></div>
+</header>
+
+<nav class="nav"><div class="nav-inner">
+<button class="nav-btn active" data-target="overview">Overview</button>
+<button class="nav-btn" data-target="itinerary">Itinerary</button>
+<button class="nav-btn" data-target="places">Places</button>
+<button class="nav-btn" data-target="weather">Weather</button>
+<button class="nav-btn" data-target="food">Food</button>
+<button class="nav-btn" data-target="pack">Pack</button>
+</div></nav>
+
+<section id="overview" class="mode active">
+<div class="section-head"><h2>🌿 The plan</h2><span>Our weekend at a glance</span></div>
+<div class="stats"><div class="stat"><b>📍 Base</b><span>Wells-next-the-Sea</span></div><div class="stat"><b>🌾 Main nature</b><span>Holkham NNR</span></div><div class="stat"><b>👥 Group</b><span>4 people</span></div><div class="stat"><b>🚗 Winner?</b><span>Car = more flexibility</span></div></div>
+<div class="cards section">
+<div class="card"><h3>🚆 Train</h3><div class="muted">London King's Cross → King's Lynn → Coastliner 36 → Wells. Once there, stay mostly on foot.</div></div>
+<div class="card"><h3>🚗 Car</h3><div class="muted">Drive to Wells, park once, then use the car mainly for Holkham. More time outdoors.</div></div>
+</div>
+<div class="note"><strong>Why Wells + Holkham?</strong> The beach, dunes, pinewoods, saltmarsh and grazing marsh are concentrated in one coastal area, so you get a lot of nature without constantly moving accommodation. <a href="https://www.holkham.co.uk/visit/holkham-beach-nature-reserve/" target="_blank" rel="noopener">Official Holkham info →</a></div>
+<div class="section"><div class="section-head"><h2>⏳ Countdown</h2><span>Set your weekend date</span></div><div class="card"><input id="tripDate" class="date-input" type="date"><div id="countdown" class="countdown" style="margin-top:10px">Choose a date above</div><div class="muted">The app keeps this date only in your browser.</div></div></div>
+<div class="section"><div class="section-head"><h2>🔗 Share with the group</h2></div><div class="sharebar"><button class="primary" id="shareBtn">Share itinerary</button><button id="copyBtn">Copy page link</button></div></div>
+</section>
+
+<section id="itinerary" class="mode">
+<div class="section-head"><h2>🗓️ Itinerary</h2><span>Switch transport</span></div>
+<div class="switch"><button class="mode-btn active" data-mode="train">🚆 Train</button><button class="mode-btn" data-mode="car">🚗 Car</button></div>
+<div id="train" class="transport active">
+<div class="note"><strong>Train reality check</strong> These are target times. Check the exact train and Coastliner 36 departure for your chosen weekend before booking.</div>
+<article class="day"><div class="day-head"><h3>Saturday — London → Wells</h3><p>Harbour, beach & sunset</p></div><div class="timeline">
+<div class="item"><div class="time">08:00</div><div><div class="title">🚆 London King's Cross</div><div class="desc">Morning train to King's Lynn.</div><span class="tag">TRAVEL</span></div></div>
+<div class="item"><div class="time">10:15</div><div><div class="title">🚌 King's Lynn → Wells</div><div class="desc">Coastliner 36; allow connection time.</div><span class="tag">TRAVEL</span></div></div>
+<div class="item"><div class="time">11:30</div><div><div class="title">⚓ Arrive + drop bags</div><div class="desc">Stay around the Quay / town centre.</div></div></div>
+<div class="item"><div class="time">12:00</div><div><div class="title">🍴 Lunch by the harbour</div><div class="desc">Seafood, fish & chips, pizza or pub lunch.</div></div></div>
+<div class="item"><div class="time">13:30</div><div><div class="title">🌲 Walk to Wells Beach</div><div class="desc">Head through the pinewoods towards the beach.</div></div></div>
+<div class="item"><div class="time">14:00–17:30</div><div><div class="title">🏖️ Wells Beach + dunes</div><div class="desc">Beach time, swim/paddle if conditions are good, then explore the dunes.</div><span class="tag">OUTDOORS</span></div></div>
+<div class="item"><div class="time">17:30</div><div><div class="title">🚶 Walk back to Wells</div><div class="desc">Easy return through the pinewoods.</div></div></div>
+<div class="item"><div class="time">19:00</div><div><div class="title">🍽️ Dinner + drinks</div><div class="desc">Stay local — no more transport needed.</div></div></div>
+</div></article>
+<article class="day"><div class="day-head"><h3>Sunday — Holkham nature day</h3><p>Dunes, reserve & final beach walk</p></div><div class="timeline">
+<div class="item"><div class="time">08:30</div><div><div class="title">☕ Breakfast in Wells</div></div></div>
+<div class="item"><div class="time">09:30</div><div><div class="title">🥾 Walk towards Holkham</div><div class="desc">Make the journey part of the experience.</div></div></div>
+<div class="item"><div class="time">10:30–13:00</div><div><div class="title">🌾 Holkham National Nature Reserve</div><div class="desc">Pinewoods, dunes, grazing marsh and open coastline.</div><span class="tag">MAIN HIKE</span></div></div>
+<div class="item"><div class="time">13:00</div><div><div class="title">🥪 Lunch</div><div class="desc">Picnic or nearby café.</div></div></div>
+<div class="item"><div class="time">14:00–15:30</div><div><div class="title">🏖️ Holkham Beach</div><div class="desc">Finish with the huge sandy beach and dunes.</div><span class="tag">SEASIDE</span></div></div>
+<div class="item"><div class="time">15:30</div><div><div class="title">🚶 Return to Wells</div><div class="desc">Allow plenty of time for the walk and connections.</div></div></div>
+<div class="item"><div class="time">16:30</div><div><div class="title">🚌 Wells → King's Lynn</div><div class="desc">Target an afternoon Coastliner 36.</div></div></div>
+<div class="item"><div class="time">18:00+</div><div><div class="title">🚆 King's Lynn → London</div><div class="desc">Early-evening train home.</div></div></div>
+</div></article>
+</div>
+<div id="car" class="transport" style="display:none">
+<div class="note"><strong>Car advantage</strong> Leave London early, park once in Wells, and use the car only when it meaningfully saves time.</div>
+<article class="day"><div class="day-head"><h3>Saturday — London → Wells</h3><p>Beach afternoon & golden hour</p></div><div class="timeline">
+<div class="item"><div class="time">07:30</div><div><div class="title">🚗 Leave London</div><div class="desc">Allow roughly 3–3.5 hours, plus traffic.</div><span class="tag">TRAVEL</span></div></div>
+<div class="item"><div class="time">11:00</div><div><div class="title">⚓ Arrive in Wells</div><div class="desc">Park once, drop bags and switch to walking mode.</div></div></div>
+<div class="item"><div class="time">11:30</div><div><div class="title">🍴 Lunch around the Quay</div></div></div>
+<div class="item"><div class="time">13:00</div><div><div class="title">🌊 Wells Beach</div><div class="desc">Walk or use the seasonal beach bus. Beach + dunes.</div><span class="tag">SEASIDE</span></div></div>
+<div class="item"><div class="time">16:30</div><div><div class="title">🚗 Optional short drive to Holkham</div><div class="desc">Skip this if you want a completely car-free afternoon.</div></div></div>
+<div class="item"><div class="time">17:00–18:30</div><div><div class="title">🌅 Holkham Beach</div><div class="desc">Pinewoods, dunes and open beach in the late light.</div><span class="tag">GOLDEN HOUR</span></div></div>
+<div class="item"><div class="time">19:00</div><div><div class="title">🍽️ Dinner in Wells</div></div></div>
+</div></article>
+<article class="day"><div class="day-head"><h3>Sunday — Holkham + London</h3><p>Nature first, then home</p></div><div class="timeline">
+<div class="item"><div class="time">08:30</div><div><div class="title">☕ Breakfast in Wells</div></div></div>
+<div class="item"><div class="time">09:30</div><div><div class="title">🚗 Wells → Holkham</div><div class="desc">Drive to Lady Anne's Drive and park.</div></div></div>
+<div class="item"><div class="time">10:00–12:30</div><div><div class="title">🌾 Holkham National Nature Reserve</div><div class="desc">Pinewoods, dunes, marshes and coastal paths.</div><span class="tag">MAIN HIKE</span></div></div>
+<div class="item"><div class="time">12:30</div><div><div class="title">🥪 Lunch near Holkham</div></div></div>
+<div class="item"><div class="time">13:30–15:00</div><div><div class="title">🏛️ Optional: Holkham Hall & park</div><div class="desc">Skip if the group prefers more beach time.</div></div></div>
+<div class="item"><div class="time">15:00–16:00</div><div><div class="title">🏖️ Final Holkham beach walk</div></div></div>
+<div class="item"><div class="time">16:00</div><div><div class="title">🚗 Start drive to London</div><div class="desc">Allow roughly 3–3.5 hours plus traffic/stops.</div></div></div>
+<div class="item"><div class="time">19:30–20:30</div><div><div class="title">🏠 Arrive London</div></div></div>
+</div></article>
+</div>
+</section>
+
+<section id="places" class="mode">
+<div class="section-head"><h2>📍 Places</h2><span>Save these to your map</span></div>
+<div class="photos">
+<article class="place"><img src="https://mr3.homeflow-assets.co.uk/files/site_asset/image/5563/8788/768x_/Wells.jpg" alt="Wells harbour"><div class="place-body"><h3>Wells Harbour</h3><p>Base for lunch, drinks and an evening stroll.</p><a href="https://www.google.com/maps/search/?api=1&query=Wells-next-the-Sea+Harbour" target="_blank">Open in Maps →</a></div></article>
+<article class="place"><img src="https://i0.wp.com/theflainstravel.com/wp-content/uploads/2024/12/wells-beach-photo-4.jpg?resize=1024%2C768&ssl=1" alt="Wells beach"><div class="place-body"><h3>Wells Beach</h3><p>Sand, dunes, pinewoods and colourful beach huts.</p><a href="https://www.google.com/maps/search/?api=1&query=Wells-next-the-Sea+Beach" target="_blank">Open in Maps →</a></div></article>
+<article class="place"><img src="https://files.holidaycottages.co.uk/norfolkcottages%2Fguides%2F1685716058287-Holkham.jpg" alt="Holkham dunes"><div class="place-body"><h3>Holkham Nature Reserve</h3><p>Dunes, pinewoods, grazing marsh and saltmarsh.</p><a href="https://www.google.com/maps/search/?api=1&query=Holkham+National+Nature+Reserve" target="_blank">Open in Maps →</a></div></article>
+<article class="place"><img src="https://www.tournorfolk.co.uk/images/holkham.jpg" alt="Holkham beach"><div class="place-body"><h3>Holkham Beach</h3><p>The huge open beach — the weekend finale.</p><a href="https://www.google.com/maps/search/?api=1&query=Holkham+Beach" target="_blank">Open in Maps →</a></div></article>
+</div>
+<div class="note"><strong>🌊 Tide & swimming</strong> Holkham advises taking care with strong tidal currents and checking high tide; for walks on sandbanks, ensure you are off them four hours before high tide. At Wells, lifeguards are on duty daily from early July to early September. <a href="https://www.holkham.co.uk/visit/holkham-beach-nature-reserve/" target="_blank">Official guidance →</a></div>
+</section>
+
+<section id="weather" class="mode">
+<div class="section-head"><h2>☀️ Weather</h2><span>Live weather placeholder</span></div>
+<div class="weather">
+<div class="weather-main"><div class="weather-small">Wells-next-the-Sea</div><div class="weather-temp" id="weatherTemp">—</div><div id="weatherText" class="muted">Live weather is loaded when you press refresh.</div><button id="weatherBtn" class="primary" style="margin-top:14px;background:var(--accent);color:white;border:0;border-radius:10px;padding:10px 13px;font-weight:800">Refresh weather</button></div>
+<div class="card"><h3>What to watch</h3><div class="forecast"><div><b>🌧️ Rain</b><span>Bring a shell</span></div><div><b>💨 Wind</b><span>Coast gets exposed</span></div><div><b>🌊 Tide</b><span>Check before walks</span></div></div></div>
+</div>
+<div class="muted" style="margin-top:9px">This demo uses the Open-Meteo public forecast endpoint. For a real trip, refresh shortly before leaving.</div>
+</section>
+
+<section id="food" class="mode">
+<div class="section-head"><h2>🍴 Food shortlist</h2><span>Good group options</span></div>
+<div class="restaurants">
+<div class="restaurant"><b>Wells Crab House</b><p>Seafood-focused dinner option.</p><a href="https://www.google.com/maps/search/?api=1&query=Wells+Crab+House" target="_blank">Map →</a></div>
+<div class="restaurant"><b>French's Fish Shop</b><p>Classic fish & chips by the Quay.</p><a href="https://www.google.com/maps/search/?api=1&query=Frenchs+Fish+Shop+Wells-next-the-Sea" target="_blank">Map →</a></div>
+<div class="restaurant"><b>The Lookout</b><p>Light food and refreshments at Holkham Beach.</p><a href="https://www.google.com/maps/search/?api=1&query=The+Lookout+Holkham+Beach" target="_blank">Map →</a></div>
+</div>
+<div class="note"><strong>Booking tip</strong> For four people, book Saturday dinner once the weekend is fixed. Keep Sunday lunch flexible around the walk and weather.</div>
+</section>
+
+<section id="pack" class="mode">
+<div class="section-head"><h2>🎒 Group checklist</h2><span>Tap to tick off</span></div>
+<div class="checklist">
+<label class="check"><input type="checkbox" data-save="shoes">Comfortable walking shoes</label>
+<label class="check"><input type="checkbox" data-save="waterproof">Light waterproof / windbreaker</label>
+<label class="check"><input type="checkbox" data-save="swim">Swimwear + towel</label>
+<label class="check"><input type="checkbox" data-save="sun">Suncream + sunglasses</label>
+<label class="check"><input type="checkbox" data-save="water">Reusable water bottle</label>
+<label class="check"><input type="checkbox" data-save="power">Power bank</label>
+<label class="check"><input type="checkbox" data-save="snacks">Picnic / snacks</label>
+<label class="check"><input type="checkbox" data-save="bag">Small backpack</label>
+</div>
+<div class="section"><div class="section-head"><h2>👥 Who brings what?</h2><span>Simple shared list</span></div>
+<div class="cards"><div class="card"><h3>Person 1</h3><div class="muted">Water + snacks</div></div><div class="card"><h3>Person 2</h3><div class="muted">First-aid + sunscreen</div></div><div class="card"><h3>Person 3</h3><div class="muted">Power bank + speaker</div></div><div class="card"><h3>Person 4</h3><div class="muted">Towels + picnic blanket</div></div></div></div>
+</section>
+
+<footer class="footer">Norfolk Weekend · Wells-next-the-Sea + Holkham<br>Planning times are approximate. Check live transport, weather and tide information before departure.</footer>
+</div>
+
+<script>
+const navBtns=document.querySelectorAll('.nav-btn'), panels=document.querySelectorAll('.mode');
+navBtns.forEach(b=>b.onclick=()=>{navBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.target));scrollTo({top:0,behavior:'smooth'})});
+
+const modeBtns=document.querySelectorAll('.mode-btn'), train=document.getElementById('train'), car=document.getElementById('car');
+modeBtns.forEach(b=>b.onclick=()=>{modeBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');train.style.display=b.dataset.mode==='train'?'block':'none';car.style.display=b.dataset.mode==='car'?'block':'none'});
+
+const dateInput=document.getElementById('tripDate'), countdown=document.getElementById('countdown');
+dateInput.addEventListener('change',updateCountdown);
+function updateCountdown(){if(!dateInput.value){countdown.textContent='Choose a date above';return}const target=new Date(dateInput.value+'T08:00:00');const now=new Date();const ms=target-now;if(ms<=0){countdown.textContent='🎉 It is trip time!';return}const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);countdown.textContent=`${d} days ${h} hours to go`;}
+setInterval(updateCountdown,60000);
+
+document.querySelectorAll('[data-save]').forEach(cb=>{const key='norfolk_'+cb.dataset.save;cb.checked=localStorage.getItem(key)==='1';cb.addEventListener('change',()=>localStorage.setItem(key,cb.checked?'1':'0'))});
+
+document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);alert('Page link copied!')}catch(e){alert('Copy the URL from your browser to share it.')}};
+document.getElementById('shareBtn').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:'Norfolk weekend itinerary',url:location.href})}catch(e){}}else{await navigator.clipboard.writeText(location.href);alert('Page link copied!')}};
+
+document.getElementById('weatherBtn').onclick=async()=>{
+ const btn=document.getElementById('weatherBtn'),t=document.getElementById('weatherTemp'),txt=document.getElementById('weatherText');
+ btn.disabled=true;btn.textContent='Loading…';
+ try{
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=52.9519&longitude=0.8511&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=Europe%2FLondon');
+  const d=await r.json(); const c=d.current;
+  const labels={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm'};
+  t.textContent=Math.round(c.temperature_2m)+'°C';txt.textContent=`${labels[c.weather_code]||'Mixed conditions'} · wind ${Math.round(c.wind_speed_10m)} km/h`;
+ }catch(e){t.textContent='Unavailable';txt.textContent='Check your weather app for live conditions.'}
+ btn.disabled=false;btn.textContent='Refresh weather';
+};
+</script>
+</body>
+</html>
