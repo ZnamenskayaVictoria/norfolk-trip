@@ -104,14 +104,83 @@
 </section>
 
 <section id="places" class="mode">
-<div class="section-head"><h2>📍 Places</h2><span>Save these to your map</span></div>
-<div class="photos">
-<article class="place"><img src="https://mr3.homeflow-assets.co.uk/files/site_asset/image/5563/8788/768x_/Wells.jpg" alt="Wells harbour"><div class="place-body"><h3>Wells Harbour</h3><p>Base for lunch, drinks and an evening stroll.</p><a href="https://www.google.com/maps/search/?api=1&query=Wells-next-the-Sea+Harbour" target="_blank">Open in Maps →</a></div></article>
-<article class="place"><img src="https://i0.wp.com/theflainstravel.com/wp-content/uploads/2024/12/wells-beach-photo-4.jpg?resize=1024%2C768&ssl=1" alt="Wells beach"><div class="place-body"><h3>Wells Beach</h3><p>Sand, dunes, pinewoods and colourful beach huts.</p><a href="https://www.google.com/maps/search/?api=1&query=Wells-next-the-Sea+Beach" target="_blank">Open in Maps →</a></div></article>
-<article class="place"><img src="https://files.holidaycottages.co.uk/norfolkcottages%2Fguides%2F1685716058287-Holkham.jpg" alt="Holkham dunes"><div class="place-body"><h3>Holkham Nature Reserve</h3><p>Dunes, pinewoods, grazing marsh and saltmarsh.</p><a href="https://www.google.com/maps/search/?api=1&query=Holkham+National+Nature+Reserve" target="_blank">Open in Maps →</a></div></article>
-<article class="place"><img src="https://www.tournorfolk.co.uk/images/holkham.jpg" alt="Holkham beach"><div class="place-body"><h3>Holkham Beach</h3><p>The huge open beach — the weekend finale.</p><a href="https://www.google.com/maps/search/?api=1&query=Holkham+Beach" target="_blank">Open in Maps →</a></div></article>
+<div class="section-head"><h2>📍 Places</h2><span>Swipe through the galleries</span></div>
+
+<style>
+  #places .photo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+  #places .photo-location{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}
+  #places .photo-location h3{margin:0;font-size:19px}
+  #places .photo-location .location-head{padding:15px 16px 11px}
+  #places .photo-strip{display:flex;gap:7px;overflow-x:auto;padding:0 12px 12px;scroll-snap-type:x mandatory}
+  #places .photo-strip img{width:calc(66.666% - 5px);min-width:calc(66.666% - 5px);height:190px;object-fit:cover;border-radius:12px;scroll-snap-align:start;display:block}
+  #places .location-foot{padding:0 16px 15px;color:var(--muted);font-size:13px}
+  #places .location-foot a{color:var(--accent);font-weight:800;text-decoration:none}
+  #places .photo-credit{font-size:10px;color:var(--muted);padding:0 16px 13px}
+  @media(max-width:650px){
+    #places .photo-gallery{grid-template-columns:1fr}
+    #places .photo-strip img{width:82%;min-width:82%;height:210px}
+  }
+</style>
+
+<div class="photo-gallery">
+
+  <article class="photo-location">
+    <div class="location-head">
+      <h3>⚓ Wells Harbour</h3>
+    </div>
+    <div class="photo-strip">
+      <img src="https://mr3.homeflow-assets.co.uk/files/site_asset/image/5563/8788/768x_/Wells.jpg" alt="Wells-next-the-Sea harbour">
+      <img src="https://www.britainexpress.com/images/attractions/editor3/Wells-next-the-Sea-7923.jpg" alt="Boats at Wells-next-the-Sea harbour">
+      <img src="https://files.holidaycottages.co.uk/norfolkcottages/guides/1750243171208-wells-next-the-sea.jpg" alt="Wells harbour with fishing boats">
+    </div>
+    <div class="location-foot">The Quay, fishing boats, waterfront buildings and salt-marsh views. <a href="https://www.google.com/maps/search/?api=1&query=Wells-next-the-Sea+Harbour" target="_blank" rel="noopener">Open in Maps →</a></div>
+    <div class="photo-credit">Photos: Homeflow / Britain Express / Norfolk Cottages.</div>
+  </article>
+
+  <article class="photo-location">
+    <div class="location-head">
+      <h3>🏖️ Wells Beach</h3>
+    </div>
+    <div class="photo-strip">
+      <img src="https://i0.wp.com/theflainstravel.com/wp-content/uploads/2024/12/wells-beach-photo-4.jpg?resize=1024%2C768&ssl=1" alt="Wells-next-the-Sea beach huts">
+      <img src="https://www.holkham.co.uk/wp-content/uploads/2022/07/wells-next-the-sea-beach-pinewoods-5-scaled.jpg" alt="Pinewood path leading to Wells Beach">
+      <img src="https://cdn-cms.bookingexperts.com/media/4271/80/preprocessed.jpeg" alt="Wells beach huts and pine trees">
+    </div>
+    <div class="location-foot">Wide sand, colourful huts and the pinewood walk from town. <a href="https://www.google.com/maps/search/?api=1&query=Wells-next-the-Sea+Beach" target="_blank" rel="noopener">Open in Maps →</a></div>
+    <div class="photo-credit">Photos: The Flains Travel / Holkham / Pinewoods.</div>
+  </article>
+
+  <article class="photo-location">
+    <div class="location-head">
+      <h3>🌾 Holkham National Nature Reserve</h3>
+    </div>
+    <div class="photo-strip">
+      <img src="https://files.holidaycottages.co.uk/norfolkcottages%2Fguides%2F1685716058287-Holkham.jpg" alt="Holkham dunes and beach">
+      <img src="https://www.holkham.co.uk/wp-content/uploads/2022/07/Holkham-Grazing-Marshes-scaled.jpg" alt="Holkham grazing marsh">
+      <img src="https://www.scenicnorfolk.co.uk/wp-content/uploads/2015/02/holkham-pine-trees.jpg" alt="Pinewoods at Holkham">
+    </div>
+    <div class="location-foot">A mix of dunes, pinewoods, grazing marsh and coastal habitats. <a href="https://www.google.com/maps/search/?api=1&query=Holkham+National+Nature+Reserve" target="_blank" rel="noopener">Open in Maps →</a></div>
+    <div class="photo-credit">Photos: Holiday Cottages / Holkham / Scenic Norfolk.</div>
+  </article>
+
+  <article class="photo-location">
+    <div class="location-head">
+      <h3>🌊 Holkham Beach</h3>
+    </div>
+    <div class="photo-strip">
+      <img src="https://www.tournorfolk.co.uk/images/holkham.jpg" alt="Holkham Beach dunes">
+      <img src="https://www.fabulousnorfolk.co.uk/wp-content/uploads/2022/11/Holkham-beach-Norfolk.jpg" alt="Holkham Beach and dunes">
+      <img src="https://assets.bedful.com/images/f2cfc4c14715a20cdf9af188eef986719973deae/small.jpg" alt="Holkham Bay boardwalk">
+      <img src="https://www.ephotozine.com/images/gallery/2026/15/xlrg/331619_1776506212.jpg" alt="Holkham Beach boardwalk at low tide">
+    </div>
+    <div class="location-foot">Huge open sands, dunes and the boardwalk from Lady Anne's Drive. <a href="https://www.google.com/maps/search/?api=1&query=Holkham+Beach" target="_blank" rel="noopener">Open in Maps →</a></div>
+    <div class="photo-credit">Photos: Tour Norfolk / Fabulous Norfolk / Cool Places / ePHOTOzine.</div>
+  </article>
+
 </div>
-<div class="note"><strong>🌊 Tide & swimming</strong> Holkham advises taking care with strong tidal currents and checking high tide; for walks on sandbanks, ensure you are off them four hours before high tide. At Wells, lifeguards are on duty daily from early July to early September. <a href="https://www.holkham.co.uk/visit/holkham-beach-nature-reserve/" target="_blank">Official guidance →</a></div>
+
+<div class="note"><strong>📸 Gallery tip</strong> On mobile, swipe left/right across each location to see all the photos.</div>
+<div class="note"><strong>🌊 Tide & swimming</strong> Holkham advises taking care with strong tidal currents and checking high tide; for walks on sandbanks, ensure you are off them four hours before high tide. At Wells, the RNLI warns that people walking west of the harbour entrance can be cut off by the incoming tide. <a href="https://www.holkham.co.uk/visit/holkham-beach-nature-reserve/" target="_blank" rel="noopener">Holkham guidance →</a> · <a href="https://www.wellslifeboat.org/safety/wells.htm" target="_blank" rel="noopener">Wells safety →</a></div>
 </section>
 
 <section id="weather" class="mode">
